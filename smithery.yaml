@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        description: Apify API token to execute the hosted App Store & Google Play Reviews Pain-Point Analyzer Actor.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['index.js'],
+      env: { APIFY_TOKEN: config.apifyToken }
+    })
